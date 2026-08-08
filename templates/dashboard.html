@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | FlaskAuth{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-page">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <p class="eyebrow">
+                DASHBOARD
+            </p>
+
+            <h1>
+                Welcome back<span class="wave">👋</span>
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Here's an overview of your account.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="logout-button">
+            Sign out
+        </a>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <div class="profile-section">
+
+            <div class="avatar">
+                {{ email[0].upper() }}
+            </div>
+
+            <div class="profile-info">
+
+                <span class="profile-label">
+                    ACCOUNT
+                </span>
+
+                <h2>
+                    {{ email }}
+                </h2>
+
+                <div class="active-status">
+                    <span class="status-dot"></span>
+                    Active account
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card-divider"></div>
+
+
+        <div class="account-row">
+
+            <div>
+                <span class="row-label">
+                    Email address
+                </span>
+
+                <strong>
+                    {{ email }}
+                </strong>
+            </div>
+
+            <span class="account-badge">
+                Active
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="welcome-card">
+
+        <div>
+
+            <span class="welcome-label">
+                YOU'RE ALL SET
+            </span>
+
+            <h2>
+                Your account is ready.
+            </h2>
+
+            <p>
+                You can safely access your account from this dashboard.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="secondary-button">
+            Sign out
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}
